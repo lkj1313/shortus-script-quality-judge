@@ -1,0 +1,174 @@
+{
+  "id": "s08",
+  "judgeVersion": "v1",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 261,
+    "thinSource": true,
+    "nonContentHits": [
+      "비정상 접속 안내",
+      "접속 제한·차단 안내"
+    ],
+    "numbersNotInSource": [],
+    "orderInversions": []
+  },
+  "usage": {
+    "calls": 4,
+    "promptTokens": 17152,
+    "completionTokens": 4253,
+    "reasoningTokens": 3018,
+    "ms": 100712
+  },
+  "createdAt": "2026-11-26T07:51:59.925Z",
+  "mode": "full",
+  "model": "k3.1-pro",
+  "verdict": "FAIL",
+  "items": {
+    "A": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "원문은 '비정상적인 접속이력이 확인되어 접속을 제한합니다.'라는 차단 사유와 문의 및 IP 확인 절차만 제시하는 접속 제한 안내 페이지다. 영상으로 만들 수 있는 실제 콘텐츠가 아니며 시청자가 얻을 핵심도 없다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 사실 정확성은 별도로 판정하지 않는다.",
+      "findings": []
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 핵심 전달은 별도로 판정하지 않는다.",
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 도입의 주제 명확성은 별도로 판정하지 않는다."
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 섹션 흐름은 별도로 판정하지 않는다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 도입의 흡인력은 별도로 판정하지 않는다.",
+      "alternative": ""
+    }
+  },
+  "analysis": {
+    "content_type": "기타",
+    "stated_purpose": {
+      "quote": "비정상적인 접속이력이 확인되어 접속을 제한합니다.",
+      "paragraph": 2,
+      "summary": "비정상적인 접속이력이 확인된 IP의 접속을 제한하고, 정상 접속 시 문의 방법과 IP 재확인 방법을 안내한다."
+    },
+    "conclusion": {
+      "quote": "내 아이피 주소 확인를 클릭하여 IP를 다시 확인해 주세요.",
+      "paragraph": 7
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "접속 제한 안내와 사유",
+        "paragraphs": [
+          1,
+          2
+        ],
+        "core": "접속한 IP에서 비정상적인 접속이력이 확인되어 접속을 제한한다는 사실을 알린다."
+      },
+      {
+        "id": "U2",
+        "name": "정상 접속인 경우의 문의 절차",
+        "paragraphs": [
+          3
+        ],
+        "core": "정상적인 접속이라면 admin@clien.net으로 접속주소와 아이디를 적어 본낸다."
+      },
+      {
+        "id": "U3",
+        "name": "IP 재확인 안내",
+        "paragraphs": [
+          5,
+          6,
+          7
+        ],
+        "core": "화면 상단의 접속 IP와 실제 IP가 다를 수 있으므로 ‘내 아이피 주소 확인’을 클릭해 IP를 다시 확인하도록 안내한다."
+      }
+    ],
+    "non_content": {
+      "is_non_content": true,
+      "reason": "콘텐츠 본문이 아니라 비정상 접속으로 인한 차단 사유와 문의 및 IP 확인 절차만 제시하는 접속 제한 안내 페이지다."
+    },
+    "missing_in_text": "P1의 접속 IP 괄호와 P6의 ‘차단된 IP:’ 뒤에 실제 IP 값이 제시되어 있지 않다.",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          2,
+          3
+        ],
+        "units": [
+          "U1",
+          "U2"
+        ],
+        "claims": [
+          "접속 제한 안내에는 정상 접속인 경우의 문의 절차도 포함되어 있다."
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "비정상적인 접속이력이 확인되어 접속을 제한한다는 안내다."
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "정상 접속인 경우 admin@clien.net으로 접속주소와 아이디를 적어 본낸다."
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          5
+        ],
+        "units": [
+          "U3"
+        ],
+        "claims": [
+          "일부 경우 화면 상단에 보이는 접속 IP와 실제 IP가 다를 수 있다."
+        ]
+      },
+      {
+        "section": 5,
+        "paragraphs": [
+          7
+        ],
+        "units": [
+          "U3"
+        ],
+        "claims": [
+          "‘내 아이피 주소 확인’을 클릭하여 IP를 다시 확인하도록 안내한다."
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

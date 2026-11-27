@@ -1,0 +1,183 @@
+{
+  "id": "s08",
+  "judgeVersion": "v1",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 261,
+    "thinSource": true,
+    "nonContentHits": [
+      "비정상 접속 안내",
+      "접속 제한·차단 안내"
+    ],
+    "numbersNotInSource": [],
+    "orderInversions": []
+  },
+  "usage": {
+    "calls": 2,
+    "promptTokens": 8517,
+    "completionTokens": 1602,
+    "reasoningTokens": 180,
+    "ms": 43846
+  },
+  "createdAt": "2026-11-26T09:08:14.358Z",
+  "mode": "full",
+  "model": "k3",
+  "verdict": "FAIL",
+  "items": {
+    "A": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "원문이 클리앙 사이트의 IP 접속 차단·오류 안내 페이지다([P2] '비정상적인 접속이력이 확인되어 접속을 제한합니다.'). 콘텐츠 본문이 아니라 접근 제한 화면이므로 시청자가 영상에서 얻을 핵심이 없다. 게다가 [P1]의 IP 괄호와 [P6] '차단된 IP:' 뒤 값이 비어 있어 차단 대상 정보조차 텍스트에 없다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 판정하지 않는다. 참고로 대본 문장들 자체는 원문 안내 문구와 크게 다르지 않다.",
+      "findings": []
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 판정하지 않는다. 원문이 차단 안내 페이지라 핵심 목적·주요 구성 단위를 전할 콘텐츠 자체가 성립하지 않는다.",
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 판정하지 않는다. 참고로 첫 섹션은 접속 제한 안내와 정상 접속 시 절차를 언급해 주제 자체는 알 수 있다."
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 판정하지 않는다. 대본의 섹션 순서는 원문의 안내 순서(제한 사유 → 해제 절차 → 참고 사항 → 재확인)를 대체로 따른다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 판정하지 않는다. 원문이 차단 안내 페이지라 흡인력을 평가할 콘텐츠 재료가 없다.",
+      "alternative": ""
+    }
+  },
+  "analysis": {
+    "content_type": "기타",
+    "stated_purpose": {
+      "quote": "비정상적인 접속이력이 확인되어 접속을 제한합니다.",
+      "paragraph": 2,
+      "summary": "비정상 접속이력이 확인된 IP의 접속을 제한하고 정상 접속인 경우의 해제 절차를 안내하는 차단 안내 페이지"
+    },
+    "conclusion": {
+      "quote": "내 아이피 주소 확인를 클릭하여 IP를 다시 확인해 주세요.",
+      "paragraph": 7
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "접속 제한 사유 안내",
+        "paragraphs": [
+          1,
+          2
+        ],
+        "core": "접속한 IP에서 비정상적인 접속이력이 확인되어 접속이 제한되었다는 사실"
+      },
+      {
+        "id": "U2",
+        "name": "정상 접속 시 해제 절차",
+        "paragraphs": [
+          3
+        ],
+        "core": "정상 접속이라면 admin@clien.net으로 접속주소와 아이디를 적어 보내라는 안내"
+      },
+      {
+        "id": "U3",
+        "name": "IP 차단 관련 참고 사항",
+        "paragraphs": [
+          4,
+          5,
+          6
+        ],
+        "core": "VPN 등 비정상 접속이력 IP 대역은 차단될 수 있고, 화면에 보이는 IP와 실제 IP가 다를 수 있다는 참고 정보"
+      },
+      {
+        "id": "U4",
+        "name": "IP 재확인 안내",
+        "paragraphs": [
+          7
+        ],
+        "core": "'내 아이피 주소 확인'을 클릭해 IP를 다시 확인하라는 행동 안내"
+      }
+    ],
+    "non_content": {
+      "is_non_content": true,
+      "reason": "클리앙 사이트의 IP 접속 차단·오류 안내 페이지로, 콘텐츠 본문이 아닌 접근 제한 화면이다."
+    },
+    "missing_in_text": "[P6] '차단된 IP:' 뒤에 실제 차단된 IP 주소 값이 비어 있고, [P1]의 IP 괄호 안도 비어 있다. '내 아이피 주소 확인'은 클릭 가능한 링크/버튼으로만 존재하며 텍스트 내용은 없다.",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          2,
+          3
+        ],
+        "units": [
+          "U1",
+          "U2"
+        ],
+        "claims": [
+          "접속 제한 안내에 정상 접속인 경우의 절차도 함께 적혀 있다"
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          1,
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "비정상적인 접속이력이 확인되어 접속을 제한한다는 안내이다"
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "정상 접속이면 접속주소와 아이디를 메일(admin@clien.net)로 보내라고 안내한다"
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          5
+        ],
+        "units": [
+          "U3"
+        ],
+        "claims": [
+          "일부의 경우 화면 상단에 보이는 접속 IP와 실제 IP가 다를 수 있다"
+        ]
+      },
+      {
+        "section": 5,
+        "paragraphs": [
+          7
+        ],
+        "units": [
+          "U4"
+        ],
+        "claims": [
+          "'내 아이피 주소 확인'을 클릭하여 IP를 다시 확인하라고 안내한다"
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,260 @@
+{
+  "id": "s08",
+  "judgeVersion": "v2.1",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 261,
+    "thinSource": true,
+    "nonContentHits": [
+      "비정상 접속 안내",
+      "접속 제한·차단 안내"
+    ],
+    "numbersNotInSource": [],
+    "orderInversions": []
+  },
+  "usage": {
+    "calls": 2,
+    "promptTokens": 10193,
+    "completionTokens": 4698,
+    "reasoningTokens": 2809,
+    "ms": 97005
+  },
+  "createdAt": "2026-11-26T08:47:59.535Z",
+  "mode": "full",
+  "model": "k3.1-pro",
+  "verdict": "FAIL",
+  "items": {
+    "A": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "원문은 비정상 접속 이력으로 접속을 제한한다는 차단·안내 페이지다. 문의 및 IP 재확인 절차만 있을 뿐 영상으로 전달할 실제 콘텐츠가 없다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "원문과 다르게 이해될 변경이 없음",
+      "trace": [
+        "달라진 곳 없음 → PASS"
+      ],
+      "findings": []
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "대본은 접속 제한 사실과 사유, 정상 접속 시 문의 절차, IP 재확인 지시를 전해 원문 안내의 목적을 유지한다. VPN 등 비정상 접속 이력이 있는 IP 대역도 제한될 수 있다는 U3는 빠졌지만 보충 설명에 해당한다. S3에서 구체적인 메일 주소는 생략했으나 접속주소와 아이디를 메일로 보내야 한다는 절차의 핵심은 남아 있다.",
+      "trace": [
+        "배경(background) 단위 누락 U3 → 세부 생략, 판정에 반영 안 함"
+      ],
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "S1만으로도 접속 제한과 정상 접속 시 대응 절차를 다루는 안내라는 주제를 알 수 있다. 제한 사유와 구체적인 절차는 뒤에서 이어지지만 주제 파악에는 필요하지 않다.",
+      "trace": [
+        "원문의 핵심 사건·문제: \"비정상 접속 이력으로 접속이 제한된 상황에서 정상 접속자의 문의 방법과 IP 재확인 절차를 안내하는 문제\" / 첫 섹션만 들으면: \"접속 제한 안내에 정상 접속인 경우 따라 할 절차도 포함되어 있다는 것을 알게 된다.\"",
+        "첫 섹션만으로 핵심 사건·문제를 파악할 수 있고, 오해 가능성·설명 부족 없음 → PASS"
+      ]
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "S1이 전체 안내를 예고한 뒤 접속 제한 사유, 정상 접속 시 문의 절차, 표시 IP와 실제 IP의 차이, IP 재확인 순으로 이어져 자연스럽다. 이해를 해치는 순서 뒤집힘이나 반복은 없다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "주제는 드러나지만 '절차도 적혀 있어요'라고 안내 페이지의 구성을 설명하는 데 그쳐, 접속이 제한된 구체적 상황이나 시청자가 얻을 해결책을 직접 제시하지 않는다. 접속 제한 사유와 문의·IP 재확인 절차를 앞세우면 계속 들을 이유가 더 분명해진다.",
+      "alternative": "비정상 접속 이력으로 접속이 제한됐다면, 정상 접속일 때 문의하는 방법과 IP를 다시 확인하는 절차를 알려드려요."
+    }
+  },
+  "analysis": {
+    "content_type": "알리기",
+    "stated_purpose": {
+      "quote": "비정상적인 접속이력이 확인되어 접속을 제한합니다.",
+      "paragraph": 2,
+      "summary": "비정상 접속 이력으로 접속이 제한됐음을 알리고, 정상 접속 시 문의 방법과 IP 재확인 절차를 안내한다."
+    },
+    "conclusion": {
+      "quote": "내 아이피 주소 확인를 클릭하여 IP를 다시 확인해 주세요.",
+      "paragraph": 7
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "접속 제한 사실과 사유",
+        "paragraphs": [
+          1,
+          2
+        ],
+        "core": "접속한 IP에서 비정상적인 접속 이력이 확인되어 접속을 제한한다는 사실",
+        "role": "core",
+        "role_reason": "접속이 제한된 이유와 현재 조치를 전달하는 안내 페이지의 핵심 메시지다."
+      },
+      {
+        "id": "U2",
+        "name": "정상 접속 시 문의 절차",
+        "paragraphs": [
+          3
+        ],
+        "core": "정상적인 접속이라면 admin@clien.net으로 접속주소와 아이디를 적어 보내야 한다는 절차",
+        "role": "core",
+        "role_reason": "접속 제한이 잘못 적용된 경우 이용자가 취할 구체적인 대응 방법을 제시한다."
+      },
+      {
+        "id": "U3",
+        "name": "접속 제한 가능 IP 대역",
+        "paragraphs": [
+          4
+        ],
+        "core": "VPN, 가상사설망 등 비정상 접속 이력이 있는 IP 대역도 접속이 제한될 수 있다는 설명",
+        "role": "background",
+        "role_reason": "제한 적용 범위를 보충 설명할 뿐 빠져도 현재 접속 제한과 문의·재확인 절차라는 핵심 안내는 유지된다."
+      },
+      {
+        "id": "U4",
+        "name": "표시 IP와 실제 IP의 차이 가능성",
+        "paragraphs": [
+          5
+        ],
+        "core": "일부 경우 화면 상단의 접속 IP와 실제 IP가 다를 수 있다는 설명",
+        "role": "background",
+        "role_reason": "IP 재확인이 필요한 배경을 설명하는 부가 정보다."
+      },
+      {
+        "id": "U5",
+        "name": "차단 IP 표시와 IP 재확인 지시",
+        "paragraphs": [
+          6,
+          7
+        ],
+        "core": "차단된 IP를 표시하고 ‘내 아이피 주소 확인’을 클릭해 IP를 다시 확인하도록 하는 지시",
+        "role": "core",
+        "role_reason": "원문의 마지막 문단에서 이용자가 수행할 최종 확인 행동을 제시한다."
+      }
+    ],
+    "non_content": {
+      "is_non_content": true,
+      "reason": "비정상 접속 이력으로 인한 접속 제한과 문의·IP 재확인 방법만 안내하는 차단 페이지다."
+    },
+    "missing_in_text": "P6은 ‘차단된 IP:’를 예고하지만 실제 IP 값이 없고, P1의 접속 IP 괄호도 비어 있다.",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          2,
+          3
+        ],
+        "units": [
+          "U1",
+          "U2"
+        ],
+        "claims": [
+          "접속 제한 안내에 정상 접속인 경우의 절차도 적혀 있다."
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "비정상적인 접속 이력이 확인되어 접속을 제한한다는 안내다."
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "정상 접속이면 접속주소와 아이디를 메일로 보내라고 안내한다."
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          5
+        ],
+        "units": [
+          "U4"
+        ],
+        "claims": [
+          "일부 경우 화면 상단의 접속 IP와 실제 IP가 다를 수 있다."
+        ]
+      },
+      {
+        "section": 5,
+        "paragraphs": [
+          7
+        ],
+        "units": [
+          "U5"
+        ],
+        "claims": [
+          "‘내 아이피 주소 확인’을 눌러 IP를 다시 확인하라고 안내한다."
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "A": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "원문은 비정상 접속 이력으로 접속을 제한한다는 차단·안내 페이지다. 문의 및 IP 재확인 절차만 있을 뿐 영상으로 전달할 실제 콘텐츠가 없다."
+    },
+    "B": {
+      "findings": []
+    },
+    "C": {
+      "has_core_message": true,
+      "purpose_preserved": true,
+      "lost_units": [
+        "U3"
+      ],
+      "unanswered_own_question": false,
+      "sections": [],
+      "explanation": "대본은 접속 제한 사실과 사유, 정상 접속 시 문의 절차, IP 재확인 지시를 전해 원문 안내의 목적을 유지한다. VPN 등 비정상 접속 이력이 있는 IP 대역도 제한될 수 있다는 U3는 빠졌지만 보충 설명에 해당한다. S3에서 구체적인 메일 주소는 생략했으나 접속주소와 아이디를 메일로 보내야 한다는 절차의 핵심은 남아 있다."
+    },
+    "D": {
+      "core_issue": "비정상 접속 이력으로 접속이 제한된 상황에서 정상 접속자의 문의 방법과 IP 재확인 절차를 안내하는 문제",
+      "first_section_understanding": "접속 제한 안내에 정상 접속인 경우 따라 할 절차도 포함되어 있다는 것을 알게 된다.",
+      "core_graspable": true,
+      "other_topic_risk": "none",
+      "resolved_later": true,
+      "unexplained_terms": [],
+      "missing_subject": false,
+      "hard_to_follow": false,
+      "explanation": "S1만으로도 접속 제한과 정상 접속 시 대응 절차를 다루는 안내라는 주제를 알 수 있다. 제한 사유와 구체적인 절차는 뒤에서 이어지지만 주제 파악에는 필요하지 않다."
+    },
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "주제는 드러나지만 '절차도 적혀 있어요'라고 안내 페이지의 구성을 설명하는 데 그쳐, 접속이 제한된 구체적 상황이나 시청자가 얻을 해결책을 직접 제시하지 않는다. 접속 제한 사유와 문의·IP 재확인 절차를 앞세우면 계속 들을 이유가 더 분명해진다.",
+      "alternative": "비정상 접속 이력으로 접속이 제한됐다면, 정상 접속일 때 문의하는 방법과 IP를 다시 확인하는 절차를 알려드려요."
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "S1이 전체 안내를 예고한 뒤 접속 제한 사유, 정상 접속 시 문의 절차, 표시 IP와 실제 IP의 차이, IP 재확인 순으로 이어져 자연스럽다. 이해를 해치는 순서 뒤집힘이나 반복은 없다."
+    }
+  },
+  "quoteChecks": {
+    "total": 0,
+    "verified": 0,
+    "failed": []
+  },
+  "warnings": []
+}

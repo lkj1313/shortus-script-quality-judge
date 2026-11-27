@@ -1,0 +1,21 @@
+{
+  "name": "shortus-script-judge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "쇼더스 대본 품질 판정기 (평가 기준 v3.3)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "judge": "node src/cli.ts",
+    "eval": "node eval/run-eval.ts",
+    "compare": "node eval/compare.ts",
+    "test": "node --test src/v2/decide.test.ts src/v2_1/decide.test.ts src/invalid.test.ts",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "id": "s01",
+  "judgeVersion": "v2",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 795,
+    "thinSource": false,
+    "nonContentHits": [],
+    "numbersNotInSource": [],
+    "orderInversions": [
+      {
+        "earlierSection": 4,
+        "laterSection": 5,
+        "detail": "S4 → P7, 뒤에 오는 S5 → P6 (원문 순서와 반대)"
+      }
+    ]
+  },
+  "usage": {
+    "calls": 2,
+    "promptTokens": 11521,
+    "completionTokens": 5974,
+    "reasoningTokens": 3462,
+    "ms": 138062
+  },
+  "createdAt": "2026-11-26T07:36:48.937Z",
+  "mode": "full",
+  "model": "k3.1-pro",
+  "verdict": "WARNING",
+  "items": {
+    "A": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "차단·오류 페이지가 아니라 젠슨 황의 경영 복귀, 결정 배경, 조사 지속과 후속 조치를 담은 실제 기사이며, 영상으로 전할 핵심 정보가 원문 텍스트에 충분하다."
+    },
+    "B": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "S1: 실제로는 이사회가 복귀시키기로 결정했는데, 대본은 복귀와 함께 결정이 난 것처럼 표현해 결정과 복귀의 선후가 어긋난다. 다만 S2가 복귀시키기로 만장일치 결정했다고 바로잡는다.",
+      "trace": [
+        "S1 [사실_변경] 다른 섹션이 바로잡음 → WARNING",
+        "S5 [시제_양태] 들은 시청자가 다르게 이해하지 않음 → 문제 아님 (시제·양태 변화 포함, ⑥·④)"
+      ],
+      "findings": [
+        {
+          "section": 1,
+          "level": "WARNING",
+          "script_quote": "사임한 11일 만에 젠슨 황이 경영 일선에 복귀하면서 이사회는 만장일치 결정을 낼렸어요.",
+          "source_quote": "엔비디아는 23일(현지시간) 이사회가 황 CEO를 사장 겸 최고경영자(CEO)와 이사회 이사로 복귀시키기로 만장일치 결정했다고 공식 발표했다.",
+          "issue": "실제로는 이사회가 복귀시키기로 결정했는데, 대본은 복귀와 함께 결정이 난 것처럼 표현해 결정과 복귀의 선후가 어긋난다. 다만 S2가 복귀시키기로 만장일치 결정했다고 바로잡는다."
+        }
+      ]
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "복귀 결정이라는 핵심 사건, 이사회의 판단 근거와 CFO 복귀, 의혹 조사 지속을 모두 전달한다. U4도 CCO 선임 계획을 통해 규제 준수 체계를 강화한다는 핵심이 전해지며, 위원회 설치와 정부 협조 방침 등의 생략은 후속 조치의 세부 생략에 해당한다.",
+      "trace": [
+        "목적 유지, 핵심 단위 전달, 메시지 완결 → PASS"
+      ],
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "첫 섹션에 인물, 사임 후 복귀라는 사건, 이사회 결정이 모두 제시되어 영상이 다루는 대상과 사안을 바로 알 수 있다.",
+      "trace": [
+        "첫 섹션 주제: \"젠슨 황이 사임 11일 만에 경영 일선에 복귀한 사건과 이사회의 만장일치 결정\" / 원문 목적과의 관계: same",
+        "첫 섹션으로 주제를 바르게 알 수 있음 → PASS"
+      ]
+    },
+    "E": {
+      "level": "WARNING",
+      "sections": [
+        4,
+        5
+      ],
+      "reason": "원문은 CFO 복귀(P4) → 의혹 조사 지속(P6) → CCO 선임(P7) 순서인데, 대본은 S4에서 CCO 선임을 먼저 말하고 S5에서 의혹 조사를 뒤에 말한다. 이해는 가능하지만 후속 조치의 배경이 늦게 제시되어 원문의 이유에서 조치로 이어지는 흐름이 약해진다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "PASS",
+      "sections": [
+        1
+      ],
+      "reason": "사임 11일 만의 복귀와 이사회의 만장일치 결정이라는 구체적이고 의외성 있는 사건을 제시해, 복귀 배경과 남은 쟁점을 계속 듣게 할 궁금증을 만든다.",
+      "alternative": ""
+    }
+  },
+  "analysis": {
+    "content_type": "알리기",
+    "stated_purpose": {
+      "quote": "젠슨 황 엔비디아 전 최고경영자(CEO)가 사임 11일 만에 경영 일선에 복귀했다.",
+      "paragraph": 1,
+      "summary": "젠슨 황의 엔비디아 CEO 복귀 결정과 그 배경, 남은 조사 및 후속 조치를 전달한다."
+    },
+    "conclusion": {
+      "quote": "정부 당국의 조사와 질의에도 계속 협조한다는 방침이다.",
+      "paragraph": 7
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "젠슨 황의 경영 복귀 결정",
+        "paragraphs": [
+          1,
+          2
+        ],
+        "core": "엔비디아 이사회가 젠슨 황을 사장 겸 CEO와 이사회 이사로 만장일치 복귀시켰으며, 결정은 즉시 효력이 발생했다.",
+        "role": "core",
+        "role_reason": "사임 11일 만의 경영 복귀라는 기사의 핵심 사건을 전달한다."
+      },
+      {
+        "id": "U2",
+        "name": "복귀 결정의 근거와 리더십 정리",
+        "paragraphs": [
+          3,
+          4,
+          5
+        ],
+        "core": "이사회는 논의와 면담을 통해 신뢰를 회복하고 국가안보상 위험이 없다고 판단했으며, 존스 의장은 의장직을 유지하고 크레스 임시 CEO는 CFO로 복귀한다.",
+        "role": "core",
+        "role_reason": "이사회가 왜 복귀를 결정했는지와 복귀에 따른 경영진 구성을 설명한다."
+      },
+      {
+        "id": "U3",
+        "name": "외국 정보기관 접근 의혹에 대한 조사 지속",
+        "paragraphs": [
+          6
+        ],
+        "core": "복귀와 별개로 특별위원회가 외부 법률 자문을 받아 의혹 조사를 끝까지 진행하며, 황 CEO도 전적으로 협조한다.",
+        "role": "core",
+        "role_reason": "복귀 결정에도 의혹 조사가 끝나지 않았다는 핵심 전제와 한계를 밝힌다."
+      },
+      {
+        "id": "U4",
+        "name": "규제 준수 체계 강화와 정부 협조",
+        "paragraphs": [
+          7
+        ],
+        "core": "엔비디아는 국가안보 및 수출통제위원회 설치와 CCO 선임을 계획하고 정부 당국의 조사와 질의에 계속 협조한다.",
+        "role": "background",
+        "role_reason": "복귀 이후의 후속 governance 계획을 덧붙인 정보로, 빠져도 CEO 복귀와 조사 지속이라는 핵심 사건은 유지된다."
+      }
+    ],
+    "non_content": {
+      "is_non_content": false,
+      "reason": "차단·오류·로그인·안내 페이지가 아니라 인사 복귀 결정과 후속 조치를 서술한 실제 기사 본문이다."
+    },
+    "missing_in_text": "",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          1,
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "젠슨 황이 사임 11일 만에 경영 일선에 복귀했다.",
+          "이사회가 복귀를 만장일치로 결정했다."
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "엔비디아 이사회가 23일 현지시간 젠슨 황을 사장 겸 CEO와 이사회 이사로 복귀시키기로 만장일치 결정했다."
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "이사회가 황 CEO의 경영 능력을 신뢰한다.",
+          "정부 관계자들의 의견을 수렴해 황 CEO의 복귀가 국가안보에 위험이 없다고 판단했다."
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          4,
+          7
+        ],
+        "units": [
+          "U2",
+          "U4"
+        ],
+        "claims": [
+          "임시 CEO였던 콜렛 크레스가 CFO로 복귀한다.",
+          "전사적 규제 준수를 총괄할 CCO를 새로 선임할 계획이다."
+        ]
+      },
+      {
+        "section": 5,
+        "paragraphs": [
+          6
+        ],
+        "units": [
+          "U3"
+        ],
+        "claims": [
+          "외국 정보기관의 접근 의혹에 대한 조사가 특별위원회를 통해 계속 진행될 예정이다."
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "A": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "차단·오류 페이지가 아니라 젠슨 황의 경영 복귀, 결정 배경, 조사 지속과 후속 조치를 담은 실제 기사이며, 영상으로 전할 핵심 정보가 원문 텍스트에 충분하다."
+    },
+    "B": {
+      "findings": [
+        {
+          "section": 1,
+          "script_quote": "사임한 11일 만에 젠슨 황이 경영 일선에 복귀하면서 이사회는 만장일치 결정을 낼렸어요.",
+          "source_quote": "엔비디아는 23일(현지시간) 이사회가 황 CEO를 사장 겸 최고경영자(CEO)와 이사회 이사로 복귀시키기로 만장일치 결정했다고 공식 발표했다.",
+          "change_type": "사실_변경",
+          "listener_understands_differently": true,
+          "target_judgment_changes": false,
+          "affects_core_judgment": false,
+          "corrected_elsewhere": true,
+          "explanation": "실제로는 이사회가 복귀시키기로 결정했는데, 대본은 복귀와 함께 결정이 난 것처럼 표현해 결정과 복귀의 선후가 어긋난다. 다만 S2가 복귀시키기로 만장일치 결정했다고 바로잡는다."
+        },
+        {
+          "section": 5,
+          "script_quote": "외국 정보기관의 접근 의혹에 대한 조사는 특별위원회를 통해 계속 진행될 예정입니다.",
+          "source_quote": "다만 황 CEO를 둘러싼 외국 정보기관의 접근 의혹에 대한 조사는 계속된다.",
+          "change_type": "시제_양태",
+          "listener_understands_differently": false,
+          "target_judgment_changes": false,
+          "affects_core_judgment": false,
+          "corrected_elsewhere": false,
+          "explanation": "'계속된다'가 '계속 진행될 예정입니다'로 바뀌었지만, 조사가 끝나지 않고 앞으로도 이어진다는 전달 의미는 같다."
+        }
+      ]
+    },
+    "C": {
+      "has_core_message": true,
+      "purpose_preserved": true,
+      "lost_units": [],
+      "unanswered_own_question": false,
+      "sections": [],
+      "explanation": "복귀 결정이라는 핵심 사건, 이사회의 판단 근거와 CFO 복귀, 의혹 조사 지속을 모두 전달한다. U4도 CCO 선임 계획을 통해 규제 준수 체계를 강화한다는 핵심이 전해지며, 위원회 설치와 정부 협조 방침 등의 생략은 후속 조치의 세부 생략에 해당한다."
+    },
+    "D": {
+      "first_section_topic": "젠슨 황이 사임 11일 만에 경영 일선에 복귀한 사건과 이사회의 만장일치 결정",
+      "topic_relation": "same",
+      "misleads_topic": false,
+      "unexplained_terms": [],
+      "missing_subject": false,
+      "hard_to_follow": false,
+      "explanation": "첫 섹션에 인물, 사임 후 복귀라는 사건, 이사회 결정이 모두 제시되어 영상이 다루는 대상과 사안을 바로 알 수 있다."
+    },
+    "D2": {
+      "level": "PASS",
+      "sections": [
+        1
+      ],
+      "reason": "사임 11일 만의 복귀와 이사회의 만장일치 결정이라는 구체적이고 의외성 있는 사건을 제시해, 복귀 배경과 남은 쟁점을 계속 듣게 할 궁금증을 만든다.",
+      "alternative": ""
+    },
+    "E": {
+      "level": "WARNING",
+      "sections": [
+        4,
+        5
+      ],
+      "reason": "원문은 CFO 복귀(P4) → 의혹 조사 지속(P6) → CCO 선임(P7) 순서인데, 대본은 S4에서 CCO 선임을 먼저 말하고 S5에서 의혹 조사를 뒤에 말한다. 이해는 가능하지만 후속 조치의 배경이 늦게 제시되어 원문의 이유에서 조치로 이어지는 흐름이 약해진다."
+    }
+  },
+  "quoteChecks": {
+    "total": 4,
+    "verified": 3,
+    "failed": [
+      "S1 대본 인용 불일치: 사임한 11일 만에 젠슨 황이 경영 일선에 복귀하면서 이사회는 만장일치 "
+    ]
+  },
+  "warnings": [
+    "S1 대본 인용 불일치: 사임한 11일 만에 젠슨 황이 경영 일선에 복귀하면서 이사회는 만장일치 "
+  ]
+}

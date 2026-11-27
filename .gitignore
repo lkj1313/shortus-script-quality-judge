@@ -1,0 +1,16 @@
+# 비밀값
+.env
+**/.env
+
+# 의존성, OS 파일
+node_modules/
+.DS_Store
+
+# 쇼더스 원본 묶음 (프로젝트 ID 포함, data/README.md 참고)
+data/raw/
+
+# 실행할 때 생기는 프롬프트 파일
+judge/results/single/*_prompts.txt
+
+# 제출 전 내부 검토 자료 (공개하지 않음)
+_공개전_검토/

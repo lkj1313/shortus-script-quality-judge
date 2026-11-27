@@ -1,0 +1,70 @@
+{
+  "set": "hold",
+  "judge": "v2.1",
+  "runs": 3,
+  "model": "k3.1-pro",
+  "order": [
+    "s12",
+    "s07",
+    "s04",
+    "s08"
+  ],
+  "agreement": {
+    "A": [
+      0,
+      0
+    ],
+    "B": [
+      0,
+      0
+    ],
+    "C": [
+      0,
+      0
+    ],
+    "D": [
+      0,
+      0
+    ],
+    "E": [
+      0,
+      0
+    ],
+    "D2": [
+      0,
+      0
+    ],
+    "overall": [
+      0,
+      0
+    ]
+  },
+  "confusion": {
+    "PASS": {
+      "PASS": 0,
+      "WARNING": 0,
+      "FAIL": 0
+    },
+    "WARNING": {
+      "PASS": 0,
+      "WARNING": 0,
+      "FAIL": 0
+    },
+    "FAIL": {
+      "PASS": 0,
+      "WARNING": 0,
+      "FAIL": 0
+    }
+  },
+  "evidenceOverlap": [],
+  "stability": {
+    "same": 19,
+    "total": 28
+  },
+  "usage": {
+    "runs": 12,
+    "promptTokens": 157817,
+    "completionTokens": 91072,
+    "ms": 2196247
+  }
+}

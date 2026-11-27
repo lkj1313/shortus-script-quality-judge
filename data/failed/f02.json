@@ -1,0 +1,15 @@
+{
+  "id": "f02",
+  "type": "제품 소개",
+  "trait": "스펙 많은 전자제품 보도자료 시도 (삼성 뉴스룸)",
+  "note": "제작 실패: 기사 본문을 찾지 못함",
+  "title": "news.samsung.com",
+  "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s26-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EC%82%AC%EC%A0%84-%ED%8C%90%EB%A7%A4",
+  "lang": "한국어",
+  "created": "2026. 11. 26. 오후 01:08",
+  "set": "failed",
+  "source_included": false,
+  "source_status": "쇼더스가 본문을 찾지 못해 원문이 저장되지 않음",
+  "sections": [],
+  "total_sec": null
+}

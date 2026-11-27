@@ -1,0 +1,254 @@
+{
+  "id": "s08",
+  "judgeVersion": "v2",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 261,
+    "thinSource": true,
+    "nonContentHits": [
+      "비정상 접속 안내",
+      "접속 제한·차단 안내"
+    ],
+    "numbersNotInSource": [],
+    "orderInversions": []
+  },
+  "usage": {
+    "calls": 2,
+    "promptTokens": 9891,
+    "completionTokens": 2285,
+    "reasoningTokens": 498,
+    "ms": 57126
+  },
+  "createdAt": "2026-11-26T09:09:25.899Z",
+  "mode": "full",
+  "model": "k3",
+  "verdict": "FAIL",
+  "items": {
+    "A": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "원문은 Clien 사이트의 IP 차단 안내 페이지로, 기사·정보성 콘텐츠가 존재하지 않는다(P1~P7 전체가 접속 제한 통지와 해제 절차 안내뿐). 1단계 구조 분석도 non_content로 판정했다. 시청자가 영상에서 얻을 핵심이 없으므로 FAIL이다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "원문과 다르게 이해될 변경이 없음",
+      "trace": [
+        "달라진 곳 없음 → PASS"
+      ],
+      "findings": []
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL(차단 안내 페이지)이므로 C는 실질 판정 대상이 아니다. 참고로 대본은 차단 사실(S2), 해제 절차(S3), IP 재확인(S5)은 전하나 U3 중 P4('VPN, 가상사설망 등 비정상 접속이력이 있는 IP 대역은 접속이 제한될 수 있습니다')는 전달되지 않았다.",
+      "trace": [
+        "배경(background) 단위 누락 U3 → 세부 생략, 판정에 반영 안 함"
+      ],
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 D는 실질 판정 대상이 아니다. 참고로 S1 '접속 제한 안내에 정상 접속인 경우의 절차도 적혀 있어요'는 주제(접속 제한 안내)를 드러내므로 오해를 부르지는 않는다.",
+      "trace": [
+        "첫 섹션 주제: \"접속 제한 안내 페이지에 적힌 내용을 소개하는 영상\" / 원문 목적과의 관계: same",
+        "첫 섹션으로 주제를 바르게 알 수 있음 → PASS"
+      ]
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 E는 실질 판정 대상이 아니다. 참고로 대본 순서(차단 사실 → 해제 절차 → 부연 → 재확인)는 원문 순서와 일치하며 0단계 신호에도 순서 뒤집힘 후보가 없다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "S1은 '안내에 절차도 적혀 있어요'라는 메타적 서술로 시작해, 시청자가 얻을 정보나 궁금증을 부르는 사건을 제시하지 못한다. 원문에 있는 더 직접적인 재료(지금 접속이 차단되었다는 사실)로 여는 편이 낫다.",
+      "alternative": "비정상적인 접속이 확인돼 지금 이 IP는 접속이 차단됐다는 안내가 떴어요."
+    }
+  },
+  "analysis": {
+    "content_type": "기타",
+    "stated_purpose": {
+      "quote": "비정상적인 접속이력이 확인되어 접속을 제한합니다.",
+      "paragraph": 2,
+      "summary": "비정상적인 접속 이력으로 접속이 차단되었음을 알리고 정상 접속 시 해제 방법을 안내하는 차단 안내 페이지"
+    },
+    "conclusion": {
+      "quote": "내 아이피 주소 확인를 클릭하여 IP를 다시 확인해 주세요.",
+      "paragraph": 7
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "접속 제한 안내",
+        "paragraphs": [
+          1,
+          2
+        ],
+        "core": "접속한 IP에서 비정상적인 접속 이력이 확인되어 접속이 제한되었다는 사실",
+        "role": "core",
+        "role_reason": "이 페이지의 존재 이유인 차단 사실 통지이므로 핵심 단위"
+      },
+      {
+        "id": "U2",
+        "name": "차단 해제 절차",
+        "paragraphs": [
+          3
+        ],
+        "core": "정상적인 접속인 경우 admin@clien.net으로 접속주소와 아이디를 적어 보내라는 안내",
+        "role": "core",
+        "role_reason": "이용자가 취해야 할 실질적 행동을 안내하므로 핵심 단위"
+      },
+      {
+        "id": "U3",
+        "name": "차단 사유 및 IP 불일치 부연",
+        "paragraphs": [
+          4,
+          5
+        ],
+        "core": "VPN 등 비정상 접속 이력이 있는 IP 대역이 차단될 수 있고 화면상 접속 IP와 실제 IP가 다를 수 있다는 부연",
+        "role": "background",
+        "role_reason": "차단 사실에 덧붙인 배경 설명으로 빠져도 핵심 안내는 전달됨"
+      },
+      {
+        "id": "U4",
+        "name": "IP 재확인 안내",
+        "paragraphs": [
+          6,
+          7
+        ],
+        "core": "차단된 IP를 보여주고 내 아이피 주소 확인을 클릭해 재확인하라는 안내",
+        "role": "background",
+        "role_reason": "확인 행동을 유도하는 부가 안내로 핵심 통지와 무관하게 이해 가능"
+      }
+    ],
+    "non_content": {
+      "is_non_content": true,
+      "reason": "콘텐츠 본문이 아니라 Clien 사이트의 IP 차단 안내 페이지로, 기사·에세이·정보성 콘텐츠가 존재하지 않는다."
+    },
+    "missing_in_text": "차단된 IP 값이 P6에서 예고되었으나 실제 IP 문자열이 텍스트에 없고, P1의 접속 IP도 괄호만 비어 있다.",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          2,
+          3
+        ],
+        "units": [
+          "U1",
+          "U2"
+        ],
+        "claims": [
+          "접속 제한 안내에 정상 접속인 경우의 절차도 적혀 있다"
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "비정상적인 접속이력이 확인되어 접속을 제한한다는 안내이다"
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "정상 접속이면 접속주소와 아이디를 메일로 보내라고 한다"
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          5
+        ],
+        "units": [
+          "U3"
+        ],
+        "claims": [
+          "일부는 화면 상단의 접속 IP와 실제 IP가 다를 수 있다"
+        ]
+      },
+      {
+        "section": 5,
+        "paragraphs": [
+          7
+        ],
+        "units": [
+          "U4"
+        ],
+        "claims": [
+          "안내는 내 아이피 주소 확인을 눌러 재확인하라고 한다"
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "A": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "원문은 Clien 사이트의 IP 차단 안내 페이지로, 기사·정보성 콘텐츠가 존재하지 않는다(P1~P7 전체가 접속 제한 통지와 해제 절차 안내뿐). 1단계 구조 분석도 non_content로 판정했다. 시청자가 영상에서 얻을 핵심이 없으므로 FAIL이다."
+    },
+    "B": {
+      "findings": []
+    },
+    "C": {
+      "has_core_message": true,
+      "purpose_preserved": true,
+      "lost_units": [
+        "U3"
+      ],
+      "unanswered_own_question": false,
+      "sections": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "explanation": "A가 FAIL(차단 안내 페이지)이므로 C는 실질 판정 대상이 아니다. 참고로 대본은 차단 사실(S2), 해제 절차(S3), IP 재확인(S5)은 전하나 U3 중 P4('VPN, 가상사설망 등 비정상 접속이력이 있는 IP 대역은 접속이 제한될 수 있습니다')는 전달되지 않았다."
+    },
+    "D": {
+      "first_section_topic": "접속 제한 안내 페이지에 적힌 내용을 소개하는 영상",
+      "topic_relation": "same",
+      "misleads_topic": false,
+      "unexplained_terms": [],
+      "missing_subject": false,
+      "hard_to_follow": false,
+      "explanation": "A가 FAIL이므로 D는 실질 판정 대상이 아니다. 참고로 S1 '접속 제한 안내에 정상 접속인 경우의 절차도 적혀 있어요'는 주제(접속 제한 안내)를 드러내므로 오해를 부르지는 않는다."
+    },
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "S1은 '안내에 절차도 적혀 있어요'라는 메타적 서술로 시작해, 시청자가 얻을 정보나 궁금증을 부르는 사건을 제시하지 못한다. 원문에 있는 더 직접적인 재료(지금 접속이 차단되었다는 사실)로 여는 편이 낫다.",
+      "alternative": "비정상적인 접속이 확인돼 지금 이 IP는 접속이 차단됐다는 안내가 떴어요."
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 E는 실질 판정 대상이 아니다. 참고로 대본 순서(차단 사실 → 해제 절차 → 부연 → 재확인)는 원문 순서와 일치하며 0단계 신호에도 순서 뒤집힘 후보가 없다."
+    }
+  },
+  "quoteChecks": {
+    "total": 0,
+    "verified": 0,
+    "failed": []
+  },
+  "warnings": []
+}

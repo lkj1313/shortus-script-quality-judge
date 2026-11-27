@@ -1,0 +1,261 @@
+{
+  "id": "s02",
+  "judgeVersion": "v2",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 1068,
+    "thinSource": false,
+    "nonContentHits": [],
+    "numbersNotInSource": [],
+    "orderInversions": [
+      {
+        "earlierSection": 2,
+        "laterSection": 3,
+        "detail": "S2 → P9, 뒤에 오는 S3 → P3 (원문 순서와 반대)"
+      },
+      {
+        "earlierSection": 3,
+        "laterSection": 4,
+        "detail": "S3 → P3, 뒤에 오는 S4 → P1 (원문 순서와 반대)"
+      }
+    ]
+  },
+  "usage": {
+    "calls": 2,
+    "promptTokens": 11597,
+    "completionTokens": 3187,
+    "reasoningTokens": 1299,
+    "ms": 75756
+  },
+  "createdAt": "2026-11-26T07:57:54.297Z",
+  "mode": "full",
+  "model": "k3",
+  "verdict": "PASS",
+  "items": {
+    "A": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "정상적인 뉴스 기사로, 머스크의 AI 기업 자금난 경고라는 핵심 정보가 텍스트에 충분히 담겨 있다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "원문과 다르게 이해될 변경이 없음",
+      "trace": [
+        "달라진 곳 없음 → PASS"
+      ],
+      "findings": []
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "대본은 머스크의 자금난 경고(U1)와 그 원인인 가동 지연·추가 비용 부담(U2)이라는 두 핵심 단위를 전해 기사의 핵심 목적(경고 소식 알리기)이 유지된다. 빠진 U3(주요 기업 투자), U4(주민 반발·규제), U5(머스크 자신의 투자)는 배경 단위로, 빠져도 시청자가 이 콘텐츠의 성격을 바르게 안다.",
+      "trace": [
+        "배경(background) 단위 누락 U3, U4, U5 → 세부 생략, 판정에 반영 안 함"
+      ],
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "S1은 머스크 경고의 핵심 근거(장비 가동의 어려움)를 제시하는 문장으로, 같은 사안(AI 데이터센터 투자의 어려움과 자금난)에 속한다. 시청자가 전혀 다른 주제로 오해하지 않으며, 문장도 한 번에 이해할 만큼 짧고 명확하다.",
+      "trace": [
+        "첫 섹션 주제: \"데이터센터를 지어도 AI 장비를 바로 가동하기 어렵다는 이야기\" / 원문 목적과의 관계: same",
+        "첫 섹션으로 주제를 바르게 알 수 있음 → PASS"
+      ]
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "경고(S2) → 그 이유인 가동 지연과 추가 비용(S3) → 필요한 자금 규모(S4) 순서로, 원문 문단 출처상 뒤집힘이 감지되지만 대본 자체의 전개는 '주장 → 근거 → 규모'로 자연스럽고 시청자의 이해를 해치지 않는다. S4는 S2에 없던 새 정보(수천억 달러)를 더하므로 단순 반복도 아니다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "원문에는 더 강한 재료가 있다. 유명 인물(머스크)이 내년 AI 기업들의 심각한 자금난과 수천억 달러 규모의 자금 필요성을 경고했다는 사건 자체가 궁금증을 부르는데, S1은 그 원인에 해당하는 세부 디테일로 시작해 계속 들을 이유가 약하다.",
+      "alternative": "일론 머스크가 내년 AI 기업들에 수천억 달러 규모의 현금 부족 사태가 올 수 있다고 경고했어요."
+    }
+  },
+  "analysis": {
+    "content_type": "알리기",
+    "stated_purpose": {
+      "quote": "일론 머스크 스페이스X·테슬라 최고경영자(CEO)는 사회관계망서비스 엑스(X)를 통해 내년 AI 기업들이 심각한 자금난에 직면할 수 있다고 경고했다.",
+      "paragraph": 1,
+      "summary": "머스크가 내년 AI 기업들의 자금난 가능성을 경고했다는 소식과 그 근거를 전달한다."
+    },
+    "conclusion": {
+      "quote": "내년에는 현금 부족 사태도 엄청날 것",
+      "paragraph": 9
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "머스크의 자금난 경고",
+        "paragraphs": [
+          1,
+          9
+        ],
+        "core": "머스크가 내년 AI 기업들의 심각한 자금난과 업계 전체의 수천억 달러 추가 자금 필요성을 경고했다",
+        "role": "core",
+        "role_reason": "기사의 제목이자 리드이며 결론 인용으로 닫히는 핵심 주장이다."
+      },
+      {
+        "id": "U2",
+        "name": "자금난의 원인: 투자 회수 지연",
+        "paragraphs": [
+          2,
+          3,
+          4
+        ],
+        "core": "데이터센터 건설·가동 지연으로 매출 발생이 밀리고 추가 운영비가 발생해 자금 부담이 커진다",
+        "role": "core",
+        "role_reason": "머스크 경고의 근거로서 없으면 기사의 핵심 논리가 성립하지 않는다."
+      },
+      {
+        "id": "U3",
+        "name": "주요 AI 기업의 대규모 투자",
+        "paragraphs": [
+          5
+        ],
+        "core": "메타·MS·앤트로픽 등이 인프라에 막대한 자금을 투입해 가동 지연 시 부담도 커진다",
+        "role": "background",
+        "role_reason": "경고가 적용되는 업계 상황을 보여 주는 배경 정보로, 빠져도 경고 자체의 메시지는 유지된다."
+      },
+      {
+        "id": "U4",
+        "name": "데이터센터 주민 반발과 규제",
+        "paragraphs": [
+          6,
+          7
+        ],
+        "core": "미국에서 전력·물 사용 등을 이유로 주민 반발과 허가 제한 움직임이 커지고 있고 텍사스가 대표 사례다",
+        "role": "background",
+        "role_reason": "머스크의 자금난 경고와 별개의 주변 이슈로, 빠져도 기사의 핵심 주장은 그대로 전달된다."
+      },
+      {
+        "id": "U5",
+        "name": "머스크 자신의 데이터센터 투자",
+        "paragraphs": [
+          8
+        ],
+        "core": "머스크의 스페이스X도 텍사스에 240억 달러 규모 데이터센터와 자체 발전소 건설을 계획 중이다",
+        "role": "background",
+        "role_reason": "경고 당사자의 관련 행보를 보여 주는 흥미 요소일 뿐 핵심 메시지는 아니다."
+      }
+    ],
+    "non_content": {
+      "is_non_content": false,
+      "reason": "정상적인 뉴스 기사 텍스트로 본문 전체가 확인된다."
+    },
+    "missing_in_text": "",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          4
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "데이터센터를 완공해도 AI 장비를 바로 가동하기 어렵다"
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          1,
+          9
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "머스크가 내년 AI 기업에 심각한 자금난이 올 수 있다고 경고했다"
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "장비 가동이 늦어지면 매출 발생이 밀리고 추가 운영비까지 감당해야 한다"
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          1
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "머스크는 업계에 수천억 달러의 추가 자금이 필요할 수 있다고 주장했다"
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "A": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "정상적인 뉴스 기사로, 머스크의 AI 기업 자금난 경고라는 핵심 정보가 텍스트에 충분히 담겨 있다."
+    },
+    "B": {
+      "findings": []
+    },
+    "C": {
+      "has_core_message": true,
+      "purpose_preserved": true,
+      "lost_units": [
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "unanswered_own_question": false,
+      "sections": [
+        2,
+        3,
+        4
+      ],
+      "explanation": "대본은 머스크의 자금난 경고(U1)와 그 원인인 가동 지연·추가 비용 부담(U2)이라는 두 핵심 단위를 전해 기사의 핵심 목적(경고 소식 알리기)이 유지된다. 빠진 U3(주요 기업 투자), U4(주민 반발·규제), U5(머스크 자신의 투자)는 배경 단위로, 빠져도 시청자가 이 콘텐츠의 성격을 바르게 안다."
+    },
+    "D": {
+      "first_section_topic": "데이터센터를 지어도 AI 장비를 바로 가동하기 어렵다는 이야기",
+      "topic_relation": "same",
+      "misleads_topic": false,
+      "unexplained_terms": [],
+      "missing_subject": false,
+      "hard_to_follow": false,
+      "explanation": "S1은 머스크 경고의 핵심 근거(장비 가동의 어려움)를 제시하는 문장으로, 같은 사안(AI 데이터센터 투자의 어려움과 자금난)에 속한다. 시청자가 전혀 다른 주제로 오해하지 않으며, 문장도 한 번에 이해할 만큼 짧고 명확하다."
+    },
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "원문에는 더 강한 재료가 있다. 유명 인물(머스크)이 내년 AI 기업들의 심각한 자금난과 수천억 달러 규모의 자금 필요성을 경고했다는 사건 자체가 궁금증을 부르는데, S1은 그 원인에 해당하는 세부 디테일로 시작해 계속 들을 이유가 약하다.",
+      "alternative": "일론 머스크가 내년 AI 기업들에 수천억 달러 규모의 현금 부족 사태가 올 수 있다고 경고했어요."
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "경고(S2) → 그 이유인 가동 지연과 추가 비용(S3) → 필요한 자금 규모(S4) 순서로, 원문 문단 출처상 뒤집힘이 감지되지만 대본 자체의 전개는 '주장 → 근거 → 규모'로 자연스럽고 시청자의 이해를 해치지 않는다. S4는 S2에 없던 새 정보(수천억 달러)를 더하므로 단순 반복도 아니다."
+    }
+  },
+  "quoteChecks": {
+    "total": 0,
+    "verified": 0,
+    "failed": []
+  },
+  "warnings": []
+}

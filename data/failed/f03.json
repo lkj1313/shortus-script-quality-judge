@@ -1,0 +1,15 @@
+{
+  "id": "f03",
+  "type": "제품 소개",
+  "trait": "쇼핑몰 상품 상세 시도 (SSG)",
+  "note": "제작 실패: 기사 본문을 찾지 못함",
+  "title": "ssg.com",
+  "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000215891343",
+  "lang": "한국어",
+  "created": "2026. 11. 26. 오후 01:09",
+  "set": "failed",
+  "source_included": false,
+  "source_status": "쇼더스가 본문을 찾지 못해 원문이 저장되지 않음",
+  "sections": [],
+  "total_sec": null
+}

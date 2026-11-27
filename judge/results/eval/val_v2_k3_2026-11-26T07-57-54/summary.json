@@ -1,0 +1,77 @@
+{
+  "set": "val",
+  "judge": "v2",
+  "runs": 2,
+  "model": "k3",
+  "order": [
+    "s02",
+    "s09",
+    "s10",
+    "s05"
+  ],
+  "agreement": {
+    "A": [
+      4,
+      4
+    ],
+    "B": [
+      4,
+      4
+    ],
+    "C": [
+      4,
+      4
+    ],
+    "D": [
+      2,
+      4
+    ],
+    "E": [
+      4,
+      4
+    ],
+    "D2": [
+      4,
+      4
+    ],
+    "overall": [
+      2,
+      4
+    ]
+  },
+  "confusion": {
+    "PASS": {
+      "PASS": 1,
+      "WARNING": 0,
+      "FAIL": 0
+    },
+    "WARNING": {
+      "PASS": 2,
+      "WARNING": 1,
+      "FAIL": 0
+    },
+    "FAIL": {
+      "PASS": 0,
+      "WARNING": 0,
+      "FAIL": 0
+    }
+  },
+  "evidenceOverlap": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+  ],
+  "stability": {
+    "same": 28,
+    "total": 28
+  },
+  "usage": {
+    "runs": 8,
+    "promptTokens": 98513,
+    "completionTokens": 33669,
+    "ms": 793991
+  }
+}

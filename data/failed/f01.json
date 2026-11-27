@@ -1,0 +1,15 @@
+{
+  "id": "f01",
+  "type": "뉴스",
+  "trait": "짧은 사진 기사 시도",
+  "note": "제작 실패: 기사 본문을 찾지 못함",
+  "title": "newsis.com",
+  "url": "https://www.newsis.com/view/NISI20261119_0002296804",
+  "lang": "한국어",
+  "created": "2026. 11. 26. 오후 01:07",
+  "set": "failed",
+  "source_included": false,
+  "source_status": "쇼더스가 본문을 찾지 못해 원문이 저장되지 않음",
+  "sections": [],
+  "total_sec": null
+}

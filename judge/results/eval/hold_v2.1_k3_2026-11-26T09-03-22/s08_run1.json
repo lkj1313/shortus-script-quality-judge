@@ -1,0 +1,265 @@
+{
+  "id": "s08",
+  "judgeVersion": "v2.1",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 261,
+    "thinSource": true,
+    "nonContentHits": [
+      "비정상 접속 안내",
+      "접속 제한·차단 안내"
+    ],
+    "numbersNotInSource": [],
+    "orderInversions": []
+  },
+  "usage": {
+    "calls": 2,
+    "promptTokens": 10030,
+    "completionTokens": 1751,
+    "reasoningTokens": 192,
+    "ms": 41663
+  },
+  "createdAt": "2026-11-26T09:09:07.874Z",
+  "mode": "full",
+  "model": "k3",
+  "verdict": "FAIL",
+  "items": {
+    "A": {
+      "level": "FAIL",
+      "sections": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "원문은 클리앙의 IP 차단·접속 제한 안내 페이지(P2 '비정상적인 접속이력이 확인되어 접속을 제한합니다')로, 기사·에세이 등 시청자가 얻을 핵심이 있는 콘텐츠가 아니다. 1단계 분석의 non_content 판정과도 일치한다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "원문과 다르게 이해될 변경이 없음",
+      "trace": [
+        "달라진 곳 없음 → PASS"
+      ],
+      "findings": []
+    },
+    "C": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "A가 FAIL(비콘텐츠 차단 안내 페이지)이므로 C는 상세 판정하지 않는다. 대본은 원문 안내의 내용을 그대로 옮겼지만, 원문 자체가 시청자에게 전할 핵심 메시지가 있는 콘텐츠가 아니다.",
+      "trace": [
+        "영상에서 얻을 핵심 메시지가 없음 → FAIL"
+      ],
+      "lost_units": []
+    },
+    "D": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "A가 FAIL이므로 D는 참고용으로만 기재한다. S1은 '접속 제한 안내'라는 대상의 성격(누가 왜 차단됐는지)을 밝히지 않아 핵심 파악이 어렵지만, 원문이 비콘텐츠이므로 이 판정은 전체 판정에 영향을 주지 않는다.",
+      "trace": [
+        "원문의 핵심 사건·문제: \"비정상 접속 이력이 확인된 IP의 접속을 제한한다는 차단 안내 페이지\" / 첫 섹션만 들으면: \"접속 제한 안내에 정상 접속일 때의 해제 절차도 적혀 있다는 것\"",
+        "① 첫 섹션만으로 핵심 사건·문제를 파악할 수 없음 → WARNING",
+        "② 다른 주제로 오해할 수 있음(possible), 뒤 섹션에서 풀림 → WARNING"
+      ]
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 E는 판정하지 않는다. 대본 자체의 섹션 순서(차단 사실 → 해제 절차 → 주의사항 → 재확인 안내)는 원문 순서와 대체로 일치한다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "PASS",
+      "sections": [
+        1
+      ],
+      "reason": "A가 FAIL이므로 D2는 별도 권고 없이 PASS로 둔다.",
+      "alternative": ""
+    }
+  },
+  "analysis": {
+    "content_type": "기타",
+    "stated_purpose": {
+      "quote": "비정상적인 접속이력이 확인되어 접속을 제한합니다.",
+      "paragraph": 2,
+      "summary": "비정상 접속 이력이 확인된 IP의 접속을 차단했음을 알리는 안내 페이지"
+    },
+    "conclusion": {
+      "quote": "내 아이피 주소 확인를 클릭하여 IP를 다시 확인해 주세요.",
+      "paragraph": 7
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "접속 제한 안내",
+        "paragraphs": [
+          1,
+          2
+        ],
+        "core": "해당 IP에서 비정상적인 접속이력이 확인되어 접속이 제한됨",
+        "role": "core",
+        "role_reason": "이 페이지의 존재 이유인 차단 사실 그 자체이기 때문"
+      },
+      {
+        "id": "U2",
+        "name": "정상 접속 시 해제 절차",
+        "paragraphs": [
+          3
+        ],
+        "core": "정상 접속이라면 admin@clien.net으로 접속주소와 아이디를 메일로 보낼 것",
+        "role": "core",
+        "role_reason": "차단 해제를 위해 사용자가 취해야 할 유일한 행동 안내이기 때문"
+      },
+      {
+        "id": "U3",
+        "name": "차단 대상 및 IP 불일치 주의사항",
+        "paragraphs": [
+          4,
+          5
+        ],
+        "core": "VPN 등 비정상 접속이력 IP 대역은 차단될 수 있고, 화면 표시 IP와 실제 IP가 다를 수 있음",
+        "role": "background",
+        "role_reason": "차단 사유의 배경 설명으로, 빠져도 차단 안내와 해제 절차라는 핵심은 전달되기 때문"
+      },
+      {
+        "id": "U4",
+        "name": "IP 재확인 안내",
+        "paragraphs": [
+          6,
+          7
+        ],
+        "core": "'내 아이피 주소 확인'을 클릭해 IP를 다시 확인하라는 안내",
+        "role": "core",
+        "role_reason": "페이지의 마지막 행동 지시로 사용자가 직접 수행해야 할 절차이기 때문"
+      }
+    ],
+    "non_content": {
+      "is_non_content": true,
+      "reason": "IP 차단으로 인한 접속 제한 안내 페이지로, 기사·에세이 등 콘텐츠 본문이 아닌 차단·오류 안내 화면임"
+    },
+    "missing_in_text": "P6 '차단된 IP:' 뒤에 실제 차단된 IP 주소 값이 텍스트에 없음",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          2,
+          3
+        ],
+        "units": [
+          "U1",
+          "U2"
+        ],
+        "claims": [
+          "접속 제한 안내에 정상 접속인 경우의 절차도 적혀 있다"
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          1,
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "비정상적인 접속이력이 확인돼 접속을 제한한다는 안내이다"
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "정상 접속이면 접속주소와 아이디를 메일로 보내라고 한다"
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          5
+        ],
+        "units": [
+          "U3"
+        ],
+        "claims": [
+          "일부는 화면 상단의 접속 IP와 실제 IP가 다를 수 있다"
+        ]
+      },
+      {
+        "section": 5,
+        "paragraphs": [
+          7
+        ],
+        "units": [
+          "U4"
+        ],
+        "claims": [
+          "내 아이피 주소 확인을 눌러 IP를 재확인하라고 안내한다"
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "A": {
+      "level": "FAIL",
+      "sections": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "원문은 클리앙의 IP 차단·접속 제한 안내 페이지(P2 '비정상적인 접속이력이 확인되어 접속을 제한합니다')로, 기사·에세이 등 시청자가 얻을 핵심이 있는 콘텐츠가 아니다. 1단계 분석의 non_content 판정과도 일치한다."
+    },
+    "B": {
+      "findings": []
+    },
+    "C": {
+      "has_core_message": false,
+      "purpose_preserved": true,
+      "lost_units": [],
+      "unanswered_own_question": false,
+      "sections": [],
+      "explanation": "A가 FAIL(비콘텐츠 차단 안내 페이지)이므로 C는 상세 판정하지 않는다. 대본은 원문 안내의 내용을 그대로 옮겼지만, 원문 자체가 시청자에게 전할 핵심 메시지가 있는 콘텐츠가 아니다."
+    },
+    "D": {
+      "core_issue": "비정상 접속 이력이 확인된 IP의 접속을 제한한다는 차단 안내 페이지",
+      "first_section_understanding": "접속 제한 안내에 정상 접속일 때의 해제 절차도 적혀 있다는 것",
+      "core_graspable": false,
+      "other_topic_risk": "possible",
+      "resolved_later": true,
+      "unexplained_terms": [],
+      "missing_subject": false,
+      "hard_to_follow": false,
+      "explanation": "A가 FAIL이므로 D는 참고용으로만 기재한다. S1은 '접속 제한 안내'라는 대상의 성격(누가 왜 차단됐는지)을 밝히지 않아 핵심 파악이 어렵지만, 원문이 비콘텐츠이므로 이 판정은 전체 판정에 영향을 주지 않는다."
+    },
+    "D2": {
+      "level": "PASS",
+      "sections": [
+        1
+      ],
+      "reason": "A가 FAIL이므로 D2는 별도 권고 없이 PASS로 둔다.",
+      "alternative": ""
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 E는 판정하지 않는다. 대본 자체의 섹션 순서(차단 사실 → 해제 절차 → 주의사항 → 재확인 안내)는 원문 순서와 대체로 일치한다."
+    }
+  },
+  "quoteChecks": {
+    "total": 0,
+    "verified": 0,
+    "failed": []
+  },
+  "warnings": []
+}

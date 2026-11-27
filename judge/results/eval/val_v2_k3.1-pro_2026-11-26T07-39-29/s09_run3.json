@@ -1,0 +1,146 @@
+{
+  "id": "s09",
+  "judgeVersion": "v2",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 1559,
+    "thinSource": false,
+    "nonContentHits": [
+      "삭제·없는 게시물"
+    ],
+    "numbersNotInSource": [],
+    "orderInversions": []
+  },
+  "usage": {
+    "calls": 3,
+    "promptTokens": 14388,
+    "completionTokens": 6031,
+    "reasoningTokens": 4735,
+    "ms": 172374
+  },
+  "createdAt": "2026-11-26T07:45:03.801Z",
+  "mode": "full",
+  "model": "k3.1-pro",
+  "verdict": "PASS",
+  "items": {
+    "A": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "회사에서 다모앙 접속이 차단된 경험과 그에 대한 작성자·댓글러의 반응이 원문 텍스트에 충분히 있어 영상으로 전달할 실제 콘텐츠와 핵심 메시지가 있다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "원문과 다르게 이해될 변경이 없음",
+      "trace": [
+        "달라진 곳 없음 → PASS"
+      ],
+      "findings": []
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "출장 후 회사에서 다모앙이 막힌 사실, 작성자의 의문, 댓글을 통해 근무 중 딴짓 때문임을 짐작하는 흐름까지 전달되어 원문의 경험담과 유머러스한 반응이라는 핵심이 유지된다. DNS 필터링 추측과 우회 방법 등 기술적인 댓글은 부연 세부로 생략핏도 핵심 목적과 완결성이 훼손되지 않는다.",
+      "trace": [
+        "목적 유지, 핵심 단위 전달, 메시지 완결 → PASS"
+      ],
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "S1에 글쓴이와 회사에서의 다모앙 접속이라는 대상·상황이 드러나며, '접속'이라는 맥락에서 다모앙이 접속하는 대상이라는 점도 알 수 있다. 차단 사실은 S2에서 이어지지만 S1이 다른 주제로 오해하게 만들지는 않는다.",
+      "trace": [
+        "첫 섹션 주제: \"출장을 다녀온 글쓴이가 회사에서 다모앙에 접속하려는 상황에 관한 영상이다.\" / 원문 목적과의 관계: same",
+        "첫 섹션으로 주제를 바르게 알 수 있음 → PASS"
+      ]
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "접속 시도, 차단 확인, 작성자의 의문, 댓글러의 반응, 작성자의 탄식 순으로 원문의 전개와 인과가 자연스럽게 이어진다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "S1은 출장 후 접속하려는 상황만 설명해 다음 내용을 들을 이유가 약하다. 원문에는 회사가 다모앙을 막았고 댓글러가 차단 이유를 알 것 같다고 반응한, 더 강한 사건과 궁금증을 부르는 재료가 있다.",
+      "alternative": "출장을 다녀왔더니 회사에서 다모앙 접속이 막혀 있었고, 한 댓글러는 차단 이유를 알 것 같다고 했습니다."
+    }
+  },
+  "analysis": {
+    "content_type": "",
+    "stated_purpose": {
+      "quote": "",
+      "paragraph": null,
+      "summary": ""
+    },
+    "conclusion": {
+      "quote": "",
+      "paragraph": null
+    },
+    "main_units": [],
+    "non_content": {
+      "is_non_content": false,
+      "reason": ""
+    },
+    "missing_in_text": "",
+    "section_map": []
+  },
+  "answers": {
+    "A": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "회사에서 다모앙 접속이 차단된 경험과 그에 대한 작성자·댓글러의 반응이 원문 텍스트에 충분히 있어 영상으로 전달할 실제 콘텐츠와 핵심 메시지가 있다."
+    },
+    "B": {
+      "findings": []
+    },
+    "C": {
+      "has_core_message": true,
+      "purpose_preserved": true,
+      "lost_units": [],
+      "unanswered_own_question": false,
+      "sections": [],
+      "explanation": "출장 후 회사에서 다모앙이 막힌 사실, 작성자의 의문, 댓글을 통해 근무 중 딴짓 때문임을 짐작하는 흐름까지 전달되어 원문의 경험담과 유머러스한 반응이라는 핵심이 유지된다. DNS 필터링 추측과 우회 방법 등 기술적인 댓글은 부연 세부로 생략핏도 핵심 목적과 완결성이 훼손되지 않는다."
+    },
+    "D": {
+      "first_section_topic": "출장을 다녀온 글쓴이가 회사에서 다모앙에 접속하려는 상황에 관한 영상이다.",
+      "topic_relation": "same",
+      "misleads_topic": false,
+      "unexplained_terms": [],
+      "missing_subject": false,
+      "hard_to_follow": false,
+      "explanation": "S1에 글쓴이와 회사에서의 다모앙 접속이라는 대상·상황이 드러나며, '접속'이라는 맥락에서 다모앙이 접속하는 대상이라는 점도 알 수 있다. 차단 사실은 S2에서 이어지지만 S1이 다른 주제로 오해하게 만들지는 않는다."
+    },
+    "D2": {
+      "level": "WARNING",
+      "sections": [
+        1
+      ],
+      "reason": "S1은 출장 후 접속하려는 상황만 설명해 다음 내용을 들을 이유가 약하다. 원문에는 회사가 다모앙을 막았고 댓글러가 차단 이유를 알 것 같다고 반응한, 더 강한 사건과 궁금증을 부르는 재료가 있다.",
+      "alternative": "출장을 다녀왔더니 회사에서 다모앙 접속이 막혀 있었고, 한 댓글러는 차단 이유를 알 것 같다고 했습니다."
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "접속 시도, 차단 확인, 작성자의 의문, 댓글러의 반응, 작성자의 탄식 순으로 원문의 전개와 인과가 자연스럽게 이어진다."
+    }
+  },
+  "quoteChecks": {
+    "total": 0,
+    "verified": 0,
+    "failed": []
+  },
+  "warnings": [
+    "분석: main_units가 비어 있음",
+    "분석: section_map에 섹션 1이 없음",
+    "분석: section_map에 섹션 2이 없음",
+    "분석: section_map에 섹션 3이 없음",
+    "분석: section_map에 섹션 4이 없음",
+    "분석: section_map에 섹션 5이 없음"
+  ]
+}

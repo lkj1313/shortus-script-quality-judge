@@ -1,0 +1,691 @@
+{
+  "createdAt": "2026-11-26T14:16:05.787Z",
+  "reapply": false,
+  "asFixed": true,
+  "sets": {
+    "val": {
+      "conditions": [
+        {
+          "label": "v1·k3.1-pro",
+          "set": "val",
+          "judge": "v1",
+          "model": "k3.1-pro",
+          "done": 12,
+          "planned": 12,
+          "perRun": {
+            "A": [
+              12,
+              12
+            ],
+            "B": [
+              12,
+              12
+            ],
+            "C": [
+              4,
+              12
+            ],
+            "D": [
+              8,
+              12
+            ],
+            "E": [
+              12,
+              12
+            ],
+            "D2": [
+              12,
+              12
+            ],
+            "overall": [
+              8,
+              12
+            ]
+          },
+          "majority": {
+            "A": [
+              4,
+              4
+            ],
+            "B": [
+              4,
+              4
+            ],
+            "C": [
+              1,
+              4
+            ],
+            "D": [
+              3,
+              4
+            ],
+            "E": [
+              4,
+              4
+            ],
+            "D2": [
+              4,
+              4
+            ],
+            "overall": [
+              3,
+              4
+            ]
+          },
+          "items": [
+            60,
+            72
+          ],
+          "itemsAllRuns": [
+            60,
+            72
+          ],
+          "overallAllRuns": [
+            8,
+            12
+          ],
+          "itemsMajority": [
+            20,
+            24
+          ],
+          "overlap": 0.6851851851851852,
+          "stability": [
+            25,
+            28
+          ],
+          "pairwise": [
+            78,
+            84
+          ],
+          "sec": 118.592,
+          "secMax": 190.274,
+          "promptTokens": 12340.916666666666,
+          "completionTokens": 5259,
+          "reasoningTokens": 3047.75,
+          "calls": 2.1666666666666665,
+          "quotes": null,
+          "reapplied": 0,
+          "unjudged": 0
+        },
+        {
+          "label": "v2·k3.1-pro",
+          "set": "val",
+          "judge": "v2",
+          "model": "k3.1-pro",
+          "done": 11,
+          "planned": 12,
+          "perRun": {
+            "A": [
+              11,
+              11
+            ],
+            "B": [
+              11,
+              11
+            ],
+            "C": [
+              11,
+              11
+            ],
+            "D": [
+              5,
+              11
+            ],
+            "E": [
+              11,
+              11
+            ],
+            "D2": [
+              11,
+              11
+            ],
+            "overall": [
+              5,
+              11
+            ]
+          },
+          "majority": {
+            "A": [
+              4,
+              4
+            ],
+            "B": [
+              4,
+              4
+            ],
+            "C": [
+              4,
+              4
+            ],
+            "D": [
+              2,
+              4
+            ],
+            "E": [
+              4,
+              4
+            ],
+            "D2": [
+              4,
+              4
+            ],
+            "overall": [
+              2,
+              4
+            ]
+          },
+          "items": [
+            60,
+            66
+          ],
+          "itemsAllRuns": [
+            60,
+            72
+          ],
+          "overallAllRuns": [
+            5,
+            12
+          ],
+          "itemsMajority": [
+            22,
+            24
+          ],
+          "overlap": 0.6041666666666666,
+          "stability": [
+            26,
+            28
+          ],
+          "pairwise": [
+            66,
+            70
+          ],
+          "sec": 154.55658333333335,
+          "secMax": 212.491,
+          "promptTokens": 14492.416666666666,
+          "completionTokens": 6670.5,
+          "reasoningTokens": 4170.25,
+          "calls": 2.3333333333333335,
+          "quotes": [
+            8,
+            8
+          ],
+          "reapplied": 0,
+          "unjudged": 1
+        },
+        {
+          "label": "v2.1·k3.1-pro",
+          "set": "val",
+          "judge": "v2.1",
+          "model": "k3.1-pro",
+          "done": 11,
+          "planned": 12,
+          "perRun": {
+            "A": [
+              11,
+              11
+            ],
+            "B": [
+              10,
+              11
+            ],
+            "C": [
+              10,
+              11
+            ],
+            "D": [
+              8,
+              11
+            ],
+            "E": [
+              11,
+              11
+            ],
+            "D2": [
+              10,
+              11
+            ],
+            "overall": [
+              8,
+              11
+            ]
+          },
+          "majority": {
+            "A": [
+              4,
+              4
+            ],
+            "B": [
+              4,
+              4
+            ],
+            "C": [
+              3,
+              4
+            ],
+            "D": [
+              3,
+              4
+            ],
+            "E": [
+              4,
+              4
+            ],
+            "D2": [
+              4,
+              4
+            ],
+            "overall": [
+              3,
+              4
+            ]
+          },
+          "items": [
+            60,
+            66
+          ],
+          "itemsAllRuns": [
+            60,
+            72
+          ],
+          "overallAllRuns": [
+            8,
+            12
+          ],
+          "itemsMajority": [
+            22,
+            24
+          ],
+          "overlap": 0.9374999999999999,
+          "stability": [
+            25,
+            28
+          ],
+          "pairwise": [
+            65,
+            70
+          ],
+          "sec": 168.07725000000002,
+          "secMax": 289.723,
+          "promptTokens": 15514.166666666666,
+          "completionTokens": 7070.416666666667,
+          "reasoningTokens": 4542.666666666667,
+          "calls": 2.3333333333333335,
+          "quotes": [
+            8,
+            8
+          ],
+          "reapplied": 0,
+          "unjudged": 1
+        },
+        {
+          "label": "v1·k3",
+          "set": "val",
+          "judge": "v1",
+          "model": "k3",
+          "done": 8,
+          "planned": 8,
+          "perRun": {
+            "A": [
+              8,
+              8
+            ],
+            "B": [
+              8,
+              8
+            ],
+            "C": [
+              5,
+              8
+            ],
+            "D": [
+              6,
+              8
+            ],
+            "E": [
+              8,
+              8
+            ],
+            "D2": [
+              8,
+              8
+            ],
+            "overall": [
+              7,
+              8
+            ]
+          },
+          "majority": {
+            "A": [
+              4,
+              4
+            ],
+            "B": [
+              4,
+              4
+            ],
+            "C": [
+              2,
+              4
+            ],
+            "D": [
+              3,
+              4
+            ],
+            "E": [
+              4,
+              4
+            ],
+            "D2": [
+              4,
+              4
+            ],
+            "overall": [
+              4,
+              4
+            ]
+          },
+          "items": [
+            43,
+            48
+          ],
+          "itemsAllRuns": [
+            43,
+            48
+          ],
+          "overallAllRuns": [
+            7,
+            8
+          ],
+          "itemsMajority": [
+            21,
+            24
+          ],
+          "overlap": 0.7000000000000001,
+          "stability": [
+            26,
+            28
+          ],
+          "pairwise": [
+            26,
+            28
+          ],
+          "sec": 85.28049999999999,
+          "secMax": 116.436,
+          "promptTokens": 10847.25,
+          "completionTokens": 3554.25,
+          "reasoningTokens": 1476,
+          "calls": 2,
+          "quotes": null,
+          "reapplied": 0,
+          "unjudged": 0
+        },
+        {
+          "label": "v2·k3",
+          "set": "val",
+          "judge": "v2",
+          "model": "k3",
+          "done": 8,
+          "planned": 8,
+          "perRun": {
+            "A": [
+              8,
+              8
+            ],
+            "B": [
+              8,
+              8
+            ],
+            "C": [
+              8,
+              8
+            ],
+            "D": [
+              4,
+              8
+            ],
+            "E": [
+              8,
+              8
+            ],
+            "D2": [
+              8,
+              8
+            ],
+            "overall": [
+              4,
+              8
+            ]
+          },
+          "majority": {
+            "A": [
+              4,
+              4
+            ],
+            "B": [
+              4,
+              4
+            ],
+            "C": [
+              4,
+              4
+            ],
+            "D": [
+              2,
+              4
+            ],
+            "E": [
+              4,
+              4
+            ],
+            "D2": [
+              4,
+              4
+            ],
+            "overall": [
+              2,
+              4
+            ]
+          },
+          "items": [
+            44,
+            48
+          ],
+          "itemsAllRuns": [
+            44,
+            48
+          ],
+          "overallAllRuns": [
+            4,
+            8
+          ],
+          "itemsMajority": [
+            22,
+            24
+          ],
+          "overlap": 0.5833333333333334,
+          "stability": [
+            28,
+            28
+          ],
+          "pairwise": [
+            28,
+            28
+          ],
+          "sec": 99.248875,
+          "secMax": 129.863,
+          "promptTokens": 12314.125,
+          "completionTokens": 4208.625,
+          "reasoningTokens": 1877.25,
+          "calls": 2,
+          "quotes": [
+            10,
+            10
+          ],
+          "reapplied": 0,
+          "unjudged": 0
+        },
+        {
+          "label": "v2.1·k3",
+          "set": "val",
+          "judge": "v2.1",
+          "model": "k3",
+          "done": 8,
+          "planned": 8,
+          "perRun": {
+            "A": [
+              8,
+              8
+            ],
+            "B": [
+              8,
+              8
+            ],
+            "C": [
+              7,
+              8
+            ],
+            "D": [
+              6,
+              8
+            ],
+            "E": [
+              8,
+              8
+            ],
+            "D2": [
+              8,
+              8
+            ],
+            "overall": [
+              6,
+              8
+            ]
+          },
+          "majority": {
+            "A": [
+              4,
+              4
+            ],
+            "B": [
+              4,
+              4
+            ],
+            "C": [
+              4,
+              4
+            ],
+            "D": [
+              3,
+              4
+            ],
+            "E": [
+              4,
+              4
+            ],
+            "D2": [
+              4,
+              4
+            ],
+            "overall": [
+              3,
+              4
+            ]
+          },
+          "items": [
+            45,
+            48
+          ],
+          "itemsAllRuns": [
+            45,
+            48
+          ],
+          "overallAllRuns": [
+            6,
+            8
+          ],
+          "itemsMajority": [
+            23,
+            24
+          ],
+          "overlap": 0.9444444444444443,
+          "stability": [
+            27,
+            28
+          ],
+          "pairwise": [
+            27,
+            28
+          ],
+          "sec": 105.626625,
+          "secMax": 150.432,
+          "promptTokens": 12537.5,
+          "completionTokens": 4384.75,
+          "reasoningTokens": 1943.75,
+          "calls": 2,
+          "quotes": [
+            10,
+            10
+          ],
+          "reapplied": 0,
+          "unjudged": 0
+        }
+      ],
+      "crossModel": {
+        "v1": {
+          "all": [
+            148,
+            168
+          ],
+          "bcd": [
+            61,
+            72
+          ],
+          "within": [
+            104,
+            112
+          ],
+          "withinBcd": [
+            43,
+            48
+          ]
+        },
+        "v2": {
+          "all": [
+            150,
+            154
+          ],
+          "bcd": [
+            64,
+            66
+          ],
+          "within": [
+            94,
+            98
+          ],
+          "withinBcd": [
+            40,
+            42
+          ]
+        },
+        "v2.1": {
+          "all": [
+            145,
+            154
+          ],
+          "bcd": [
+            59,
+            66
+          ],
+          "within": [
+            92,
+            98
+          ],
+          "withinBcd": [
+            38,
+            42
+          ]
+        }
+      }
+    }
+  }
+}

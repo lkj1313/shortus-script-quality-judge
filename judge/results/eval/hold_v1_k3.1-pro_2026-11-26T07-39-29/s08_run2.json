@@ -1,0 +1,183 @@
+{
+  "id": "s08",
+  "judgeVersion": "v1",
+  "criteriaVersion": "v3.3",
+  "signals": {
+    "sourceChars": 261,
+    "thinSource": true,
+    "nonContentHits": [
+      "비정상 접속 안내",
+      "접속 제한·차단 안내"
+    ],
+    "numbersNotInSource": [],
+    "orderInversions": []
+  },
+  "usage": {
+    "calls": 4,
+    "promptTokens": 17332,
+    "completionTokens": 3881,
+    "reasoningTokens": 2608,
+    "ms": 92448
+  },
+  "createdAt": "2026-11-26T07:51:58.137Z",
+  "mode": "full",
+  "model": "k3.1-pro",
+  "verdict": "FAIL",
+  "items": {
+    "A": {
+      "level": "FAIL",
+      "sections": [],
+      "reason": "원문은 \"비정상적인 접속이력이 확인되어 접속을 제한합니다.\"라고 알리는 차단 페이지로, 접속 제한 사유와 문의·재확인 절차 외에는 영상으로 전달할 실제 콘텐츠가 없습니다. 시청자가 얻을 핵심이 없으므로 입력 적합성은 FAIL입니다."
+    },
+    "B": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 사실 정확성은 별도로 판정하지 않습니다.",
+      "findings": []
+    },
+    "C": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 핵심 전달은 별도로 판정하지 않습니다.",
+      "lost_units": []
+    },
+    "D": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 도입의 주제 명확성은 별도로 판정하지 않습니다."
+    },
+    "E": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 섹션의 흐름은 별도로 판정하지 않습니다."
+    }
+  },
+  "advisory": {
+    "D2": {
+      "level": "PASS",
+      "sections": [],
+      "reason": "A가 FAIL이므로 도입의 흡인력은 별도로 판정하지 않습니다.",
+      "alternative": ""
+    }
+  },
+  "analysis": {
+    "content_type": "기타",
+    "stated_purpose": {
+      "quote": "비정상적인 접속이력이 확인되어 접속을 제한합니다.",
+      "paragraph": 2,
+      "summary": "비정상적인 접속 이력으로 접속을 제한했음을 알리고, 정상 접속 시 문의 방법과 IP 재확인 방법을 안내한다."
+    },
+    "conclusion": {
+      "quote": "내 아이피 주소 확인를 클릭하여 IP를 다시 확인해 주세요.",
+      "paragraph": 7
+    },
+    "main_units": [
+      {
+        "id": "U1",
+        "name": "접속 제한과 그 사유",
+        "paragraphs": [
+          1,
+          2
+        ],
+        "core": "접속한 IP에서 비정상적인 접속 이력이 확인되어 접속을 제한한다."
+      },
+      {
+        "id": "U2",
+        "name": "정상 접속인 경우의 문의 절차",
+        "paragraphs": [
+          3
+        ],
+        "core": "정상적인 접속이라면 admin@clien.net으로 접속주소와 아이디를 적어 보내야 한다."
+      },
+      {
+        "id": "U3",
+        "name": "접속이 제한될 수 있는 IP 대역",
+        "paragraphs": [
+          4
+        ],
+        "core": "VPN, 가상사설망 등 비정상 접속 이력이 있는 IP 대역은 접속이 제한될 수 있다."
+      },
+      {
+        "id": "U4",
+        "name": "표시 IP와 실제 IP의 차이 및 재확인",
+        "paragraphs": [
+          5,
+          6,
+          7
+        ],
+        "core": "화면 상단의 접속 IP와 실제 IP가 다를 수 있으므로 내 아이피 주소 확인을 클릭해 IP를 다시 확인해야 한다."
+      }
+    ],
+    "non_content": {
+      "is_non_content": true,
+      "reason": "비정상적인 접속 이력으로 인한 접속 제한과 후속 조치만을 안내하는 차단 페이지이며, 일반적인 콘텐츠 본문이 없다."
+    },
+    "missing_in_text": "P6의 \"차단된 IP:\" 뒤에 실제 차단된 IP 값이 없고, P1의 접속 IP도 빈 괄호로만 표시되어 있다.",
+    "section_map": [
+      {
+        "section": 1,
+        "paragraphs": [
+          2,
+          3
+        ],
+        "units": [
+          "U1",
+          "U2"
+        ],
+        "claims": [
+          "접속 제한 안내에 정상 접속인 경우의 절차도 함께 적혀 있다."
+        ]
+      },
+      {
+        "section": 2,
+        "paragraphs": [
+          1,
+          2
+        ],
+        "units": [
+          "U1"
+        ],
+        "claims": [
+          "비정상적인 접속 이력이 확인되어 접속을 제한한다는 안내이다."
+        ]
+      },
+      {
+        "section": 3,
+        "paragraphs": [
+          3
+        ],
+        "units": [
+          "U2"
+        ],
+        "claims": [
+          "정상 접속이라면 접속주소와 아이디를 메일로 보내라고 안내한다."
+        ]
+      },
+      {
+        "section": 4,
+        "paragraphs": [
+          5
+        ],
+        "units": [
+          "U4"
+        ],
+        "claims": [
+          "일부 경우에는 화면 상단의 접속 IP와 실제 IP가 다를 수 있다."
+        ]
+      },
+      {
+        "section": 5,
+        "paragraphs": [
+          7
+        ],
+        "units": [
+          "U4"
+        ],
+        "claims": [
+          "내 아이피 주소 확인을 눌러 IP를 다시 확인하라고 안내한다."
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}
